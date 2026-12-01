@@ -1,0 +1,33 @@
+version: '3.6'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile-backend
+    hostname: backend-host
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    networks:
+      - area-network
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile-frontend
+    hostname: frontend-host
+
+    environment:
+      - BACKEND_URL=http://backend-host:8000/api
+    ports:
+      - "3000:3000"
+    links:
+      - backend
+    volumes:
+      - ./frontend:/app
+    networks:
+      - area-network
+
+networks:
+  area-network:
